@@ -21,9 +21,10 @@ public class UniversityApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        productRepository.save(new Product("computer",4300.0,3));
-        productRepository.save(new Product("Printer",1200.0,4));
-        productRepository.save(new Product("Smart Phone",3200.0,32));
+        //productRepository.save(new Product(null,"computer",4300.0,3));
+        //productRepository.save(new Product(null,"Printer",1200.0,4));
+        //productRepository.save(new Product(null,"Smart Phone",3200.0,32));
+        System.out.println("----------------------------");
         List<Product> products = productRepository.findAll();
         products.forEach(p->{
                 System.out.println(p.toString());
@@ -46,6 +47,14 @@ public class UniversityApplication implements CommandLineRunner {
         List<Product> productList3 = productRepository.findByPriceGreaterThan (3000.0);
         productList3.forEach(p->{
             System.out.println(p);
+
         });
+        List<Product> productList4 = productRepository.searchByPrice(3000.0);
+        productList3.forEach(p->{
+            System.out.println(p);
+
+        });
+
+
     }
 }

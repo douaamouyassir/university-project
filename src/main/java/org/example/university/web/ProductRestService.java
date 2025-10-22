@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class ProductRestService {
@@ -21,6 +22,7 @@ public class ProductRestService {
 
     @GetMapping("/products/{id}")
     public Product findProduct(@PathVariable Long id) {
-        return productRepository.findById(id).orElse(null); // Utilisation de findById
+        Optional<Product> byId = productRepository.findById(id);
+        return byId.get();
     }
 }
